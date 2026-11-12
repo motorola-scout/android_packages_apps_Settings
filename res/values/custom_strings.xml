@@ -1,26 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-     Copyright (C) 2026 The PixelOS Project
-
-     Licensed under the Apache License, Version 2.0 (the "License");
-     you may not use this file except in compliance with the License.
-     You may obtain a copy of the License at
-
-          http://www.apache.org/licenses/LICENSE-2.0
-
-     Unless required by applicable law or agreed to in writing, software
-     distributed under the License is distributed on an "AS IS" BASIS,
-     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-     See the License for the specific language governing permissions and
-     limitations under the License.
--->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Spoofing -->
     <string name="spoofing_title">Spoofing</string>
     <string name="spoofing_summary">Play Integrity, device identity, and app overrides</string>
     <string name="spoofing_integrity_category">Integrity</string>
     <string name="spoofing_identity_category">Device identity</string>
     <string name="spoofing_app_specific_category">App-specific overrides</string>
-
     <string name="tricky_store_title">Attestation</string>
     <string name="tricky_store_summary">Keybox and target apps for attestation</string>
     <string name="play_integrity_fix_title">Play Integrity Fix</string>
@@ -29,13 +15,11 @@
     <string name="spoofing_pixel_props_summary">Spoof selected apps as a Pixel</string>
     <string name="spoofing_photos_title">Google Photos</string>
     <string name="spoofing_photos_summary">Spoof Google Photos as a Pixel XL</string>
-
     <string name="spoofing_reset_defaults_title">Reset to defaults</string>
     <string name="spoofing_reset_defaults_dialog_title">Reset spoofing settings?</string>
     <string name="spoofing_reset_defaults_dialog_message">This clears the Play Integrity config and the security patch override, and restores the default target list. The keybox and the enable switches are kept.</string>
     <string name="spoofing_reset_defaults_confirm">Reset</string>
     <string name="spoofing_reset_defaults_done">Spoofing settings reset</string>
-
     <string name="pif_no_config">No configuration</string>
     <string name="pif_active_model">Active: <xliff:g id="model" example="Pixel 6a">%1$s</xliff:g></string>
     <string name="pif_fetch">Fetch Pixel fingerprint</string>
@@ -71,7 +55,6 @@
     <string name="pif_edit_value">Edit <xliff:g id="field" example="MODEL">%1$s</xliff:g></string>
     <string name="pif_value_empty">Value cannot be empty</string>
     <string name="pif_value_integer">Must be an integer</string>
-
     <string name="ts_no_keybox">No keybox installed</string>
     <string name="ts_keybox_installed">Keybox installed</string>
     <string name="ts_keybox_user">Keybox imported by you</string>
@@ -98,11 +81,9 @@
     <string name="ts_mode_leaf">Leaf hack</string>
     <string name="ts_mode_cert">Certificate generation</string>
     <string name="ts_mode_skip">Skip</string>
-
     <string name="pp_enable">Spoof Pixel props</string>
     <string name="pp_model">Spoof as</string>
     <string name="pp_targets">Target apps</string>
-
     <string name="spoof_show_system">Show system apps</string>
     <string name="spoof_filter">Filter</string>
     <string name="spoof_no_apps">No matching apps</string>
