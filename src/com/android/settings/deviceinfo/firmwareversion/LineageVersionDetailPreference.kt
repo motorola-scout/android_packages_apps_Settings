@@ -26,6 +26,7 @@ import android.os.UserManager
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.scout.ScoutTaku
 import com.android.settings.contract.TAG_DEVICE_STATE_PREFERENCE
 import com.android.settingslib.RestrictedLockUtils
 import com.android.settingslib.RestrictedLockUtilsInternal
@@ -47,7 +48,11 @@ class LineageVersionDetailPreference :
         get() = R.string.os_firmware_version_purpose
 
     override val title: Int
-        get() = R.string.taku_os_name
+        get() = if (SystemProperties.getBoolean(ScoutTaku.PROPERTY, false)) {
+            R.string.taku_os_name
+        } else {
+            org.lineageos.platform.internal.R.string.lineage_version
+        }
 
     override val indexable
         get() = false
@@ -61,12 +66,15 @@ class LineageVersionDetailPreference :
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
+        if (ScoutTaku.enabled(preference.context)) {
+            preference.setTitle(R.string.taku_os_name)
+        }
         preference.isCopyingEnabled = true
         preference.onPreferenceClickListener = this
     }
 
     override fun getSummary(context: Context): CharSequence =
-        SystemProperties.get(LINEAGE_VERSION_PROPERTY, context.getString(R.string.unknown));
+        SystemProperties.get(versionProperty(context), context.getString(R.string.unknown))
 
     // return true swallows the click event, while return false will start the intent
     override fun onPreferenceClick(preference: Preference): Boolean {
@@ -105,7 +113,11 @@ class LineageVersionDetailPreference :
         const val ACTIVITY_TRIGGER_COUNT = 3
         const val DELAY_TIMER_MILLIS = 500L
 
-        const val LINEAGE_VERSION_PROPERTY: String = "ro.taku.product.version"
+        const val LINEAGE_VERSION_PROPERTY: String = "ro.lineage.version"
+        const val TAKU_VERSION_PROPERTY: String = "ro.taku.product.version"
+
+        fun versionProperty(context: Context): String =
+            if (ScoutTaku.enabled(context)) TAKU_VERSION_PROPERTY else LINEAGE_VERSION_PROPERTY
 
         const val PLATLOGO_PACKAGE_NAME: String = "org.lineageos.lineageparts"
         const val PLATLOGO_ACTIVITY_CLASS: String = PLATLOGO_PACKAGE_NAME + ".logo.PlatLogoActivity"

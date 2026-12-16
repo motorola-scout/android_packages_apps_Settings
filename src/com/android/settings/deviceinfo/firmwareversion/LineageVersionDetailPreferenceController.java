@@ -33,6 +33,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.scout.ScoutTaku;
 import com.android.settingslib.RestrictedLockUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
 
@@ -43,7 +44,8 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     private static final int DELAY_TIMER_MILLIS = 500;
     private static final int ACTIVITY_TRIGGER_COUNT = 3;
 
-    private static final String KEY_LINEAGE_VERSION_PROP = "ro.taku.product.version";
+    private static final String KEY_LINEAGE_VERSION_PROP = "ro.lineage.version";
+    private static final String KEY_TAKU_VERSION_PROP = "ro.taku.product.version";
 
     private static final String PLATLOGO_PACKAGE_NAME = "org.lineageos.lineageparts";
     private static final String PLATLOGO_ACTIVITY_CLASS =
@@ -79,14 +81,20 @@ public class LineageVersionDetailPreferenceController extends BasePreferenceCont
     @Override
     public void displayPreference(PreferenceScreen screen) {
         super.displayPreference(screen);
+        if (!ScoutTaku.enabled(mContext)) {
+            return;
+        }
         final Preference preference = screen.findPreference(getPreferenceKey());
-        if (preference != null) preference.setTitle(R.string.taku_os_name);
+        if (preference != null) {
+            preference.setTitle(R.string.taku_os_name);
+        }
     }
 
     @Override
     public CharSequence getSummary() {
-        return SystemProperties.get(KEY_LINEAGE_VERSION_PROP,
-                mContext.getString(R.string.unknown));
+        final String property = ScoutTaku.enabled(mContext)
+                ? KEY_TAKU_VERSION_PROP : KEY_LINEAGE_VERSION_PROP;
+        return SystemProperties.get(property, mContext.getString(R.string.unknown));
     }
 
     @Override

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Product overlay for lineage_scout_taku only.
+
+    PRODUCT_PACKAGE_OVERLAYS += packages/apps/Settings/scout-taku/overlay
+
+  Setting ro.scout.taku=true enables the same paths without this overlay.
+-->
+<resources>
+    <bool name="config_scout_taku">true</bool>
+</resources>
