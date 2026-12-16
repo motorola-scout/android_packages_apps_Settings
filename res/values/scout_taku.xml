@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Taku firmware label. Off unless lineage_scout_taku sets ro.scout.taku or overlays this. -->
+<resources>
+    <bool name="config_scout_taku">false</bool>
+</resources>
